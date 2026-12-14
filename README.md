@@ -82,7 +82,7 @@ Les consignes globales de `~/.codex/AGENTS.md` (langue, commits, attribution, In
 
 ## Subagents
 
-shell, docker, ansible, terraform, aws, security-auditor, python, react, vite, tailwind, design-specialist.
+shell, docker, ansible, terraform, aws, security-auditor, python, react, vite, tailwind, design-specialist, devops-expert, monitoring-specialist, planner.
 
 Aucun modèle n'est imposé : ne pas ajouter de champ `model`, l'outil choisit.
 
