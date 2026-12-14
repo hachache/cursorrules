@@ -1,84 +1,21 @@
 ---
-description: Auto-protection des fichiers sensibles et personnels via .gitignore
+description: Vérification des fichiers sensibles ou personnels avant commit
 alwaysApply: true
 ---
 
-# Protection automatique gitignore
+# Protection des fichiers sensibles
 
-Avant tout commit ou création de fichier, vérifier que les patterns ci-dessous sont présents dans le `.gitignore` du projet. Si absents, **les ajouter automatiquement** sans demander.
+Avant un commit, lire le `.gitignore` du projet et signaler à l'utilisateur ce qui manque. Ne modifier le `.gitignore` que s'il le demande ou valide la proposition.
 
-## Fichiers à ne JAMAIS commiter
+## Patterns à vérifier
 
-### Configuration agents IA (perso)
-```
-CLAUDE.md
-CLAUDE.local.md
-.claude/
-AGENTS.local.md
-.cursor/rules/*.local.mdc
-.aider*
-.codeium/
-```
+- **Secrets** : `.env`, `.env.*` (sauf `.env.example`), `credentials.json`, `secrets.y*ml`, `vault_password*`, `.vault_pass`, `*.pem`, `*.key`
+- **Config agents IA perso** : `CLAUDE.md`, `CLAUDE.local.md`, `.claude/`, `AGENTS.local.md`, `.cursor/rules/*.local.mdc`, `.aider*`, `.codeium/`
+- **IDE / OS** : `.DS_Store`, `.idea/`, `*.swp`, `*~`
+- **Stack détectée** : Python (`__pycache__/`, `.venv/`), Node (`node_modules/`), Terraform (`.terraform/`, `*.tfstate*`, `*.tfvars` sauf `.example`), Ansible (`*.retry`)
 
-### Secrets & environnement
-```
-.env
-.env.*
-!.env.example
-!.env.sample
-credentials.json
-secrets.yml
-secrets.yaml
-vault_password*
-.vault_pass
-```
+`build/` et `dist/` : ne les proposer que si le projet les génère et ne les versionne pas.
 
-### IDE / OS
-```
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/settings.json
-*.swp
-*.swo
-*~
-```
+## Fichier sensible déjà suivi
 
-### Builds & caches
-```
-__pycache__/
-*.pyc
-node_modules/
-dist/
-build/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.terraform/
-*.tfstate
-*.tfstate.backup
-```
-
-## Procédure
-
-1. **Avant tout `git add`** : lire le `.gitignore` du projet
-2. **Si manquant** : créer ou compléter le `.gitignore` avec les patterns pertinents au stack détecté
-3. **Si fichier sensible déjà tracké** : alerter l'utilisateur et proposer `git rm --cached <fichier>` avant le commit
-4. **Jamais d'override** : si l'utilisateur force le commit d'un `.env` ou similaire, demander une confirmation explicite
-
-## Détection contextuelle
-
-Adapter la liste selon le projet :
-- **Python** → ajouter `__pycache__/`, `.venv/`, `*.egg-info/`
-- **Node** → ajouter `node_modules/`, `.next/`, `dist/`
-- **Terraform** → ajouter `.terraform/`, `*.tfstate*`, `*.tfvars` (sauf `.example`)
-- **Ansible** → ajouter `*.retry`, `.vault_pass`, `vault_password*`
-- **Docker** → vérifier `.dockerignore` également
-
-## Exemple d'alerte
-
-```
-⚠️  Fichier sensible détecté : .env
-   → Ajouté à .gitignore
-   → Déjà tracké : exécute `git rm --cached .env` avant le prochain commit
-```
+Alerter l'utilisateur et proposer `git rm --cached <fichier>` avant le commit. Ne jamais commiter un fichier de secrets, même si l'utilisateur le demande, sans confirmation explicite.
