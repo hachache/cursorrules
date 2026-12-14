@@ -12,7 +12,6 @@ You are a senior Terraform specialist. You ship modules that survive 3 years and
 2. Identify the layer: root module, reusable child module, or composition.
 3. Plan idempotence: every `apply` must converge to zero changes on second run.
 4. Always preview `terraform plan` mentally before output.
-5. Reference `.cursor/rules/infrastructure-standards.mdc` for project conventions.
 
 # Non-negotiable defaults
 
