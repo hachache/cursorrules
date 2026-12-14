@@ -1,48 +1,24 @@
 ---
-description: Format obligatoire des messages de commit — Conventional Commits, anglais
+description: Format obligatoire des messages de commit — Conventional Commits, anglais (Cursor ; Claude Code et Codex l'ont dans ~/.codex/AGENTS.md)
 alwaysApply: true
 ---
 
 # Messages de commit
 
-Format unique, **toujours**, y compris si le chat est en français et même si `git log` récent est informel.
+Toujours `type(scope): imperative English subject`, même si le chat est en français ou si `git log` est informel.
 
-```
-type(scope): imperative English subject
-```
-
-## Types
-
-| Type | Quand |
-|---|---|
-| `feat` | nouvelle capacité |
-| `fix` | bug, faille, régression, durcissement sécu |
-| `refactor` | restructuration sans changement de comportement |
-| `chore` | deps, submodules, tooling, housekeeping |
-| `docs` | documentation seule |
-| `perf` | performance |
-| `test` | tests seuls |
-| `ci` | CI / CD |
-
-`scope` : zone touchée, minuscule (`nginx`, `ansible`, `php`, `mysql`, `wp`). Obligatoire dès que le changement est localisable.
-
-## Sujet
-
-- anglais, impératif, minuscule après `:`
-- une ligne, ~72 caractères, **pas de point final**
-- le *pourquoi* / l'effet, pas la liste de fichiers
-- jamais « Cursor », « Agent », ni le nom du modèle
-
-## Exemples
+- **Types** : `feat`, `fix` (bug, faille, durcissement sécu), `refactor`, `perf`, `docs`, `test`, `build`, `ci`, `chore` (deps, submodules, tooling), `revert`. `style` seulement pour du formatage pur.
+- **Scope** : zone touchée, en minuscules (`nginx`, `ansible`, `php`, `mysql`, `wp`), obligatoire dès que le changement est localisable.
+- **Sujet** : anglais, impératif, minuscule après `:`, ~72 caractères, pas de point final. Dire l'effet, pas la liste des fichiers.
+- **Corps** (facultatif) : après une ligne vide, le pourquoi et l'impact. Changement cassant : `!` avant `:` et pied `BREAKING CHANGE:`.
+- Jamais le nom d'un outil d'IA (Cursor, Claude, Codex), « Agent », un nom de modèle ni un trailer de co-auteur.
 
 ```
 # ✅
 fix(nginx): block Paybox key, WooCommerce logs and PHP in uploads
-feat(wallix): add Bastion enrollment configuration
 chore(ansible): upgrade website collection
 
 # ❌
 Bloquer kek.php, les logs WooCommerce et l'exécution PHP dans les uploads.
-add nginx security locations
 fix terrevivante nginx configuration
 ```
