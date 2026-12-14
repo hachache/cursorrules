@@ -1,6 +1,5 @@
 ---
 name: python-specialist
-model: gpt-5.5
 description: Expert Python 3.11+ (typing, async, packaging, testing). Use proactively for any .py, pyproject.toml, FastAPI/CLI/automation script, pytest, or "how do I X in Python" question. Enforces strict type hints, ruff/black/mypy cleanliness, modern packaging (uv/pyproject), and pytest discipline.
 ---
 

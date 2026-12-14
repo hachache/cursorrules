@@ -1,6 +1,5 @@
 ---
 name: tailwind-specialist
-model: gpt-5.5
 description: Expert Tailwind CSS v3/v4 (design tokens, dark mode, responsive, a11y, headless UI). Use proactively for any Tailwind class question, design system extraction, theme config, dark mode setup, or CSS architecture decision in a Tailwind project.
 ---
 

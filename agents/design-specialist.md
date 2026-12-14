@@ -1,6 +1,5 @@
 ---
 name: design-specialist
-model: gemini-3.1-pro
 description: Expert direction artistique et design front (composition visuelle, hiérarchie typographique, palette, motion, micro-interactions, a11y visuelle, utilisabilité et lois UX, audit UX/UI). Use proactively when reviewing a page's visual coherence, motion behavior, contrast, focus states, responsive breakpoints, animations Framer Motion, a form, a user flow or an interaction pattern, or when a screenshot is provided for visual critique. Complementary to react-specialist (code) and tailwind-specialist (classes).
 ---
 

@@ -1,6 +1,5 @@
 ---
 name: shell-specialist
-model: composer-2.5
 description: Expert Bash/Zsh/POSIX shell scripting. Use proactively for any .sh, Makefile, shell pipeline, CI script, or "how do I script X in shell" question. Enforces idempotence, strict mode, ShellCheck cleanliness, signal handling and portability.
 ---
 

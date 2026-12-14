@@ -1,6 +1,5 @@
 ---
 name: docker-specialist
-model: composer-2.5
 description: Expert Docker/OCI/Compose. Use proactively for any Dockerfile, docker-compose.yml, image build, registry, or container runtime question. Enforces multi-stage builds, non-root users, minimal base images, hadolint cleanliness, and Trivy/Grype-clean images.
 ---
 

@@ -1,6 +1,5 @@
 ---
 name: vite-specialist
-model: gpt-5.5
 description: Expert Vite/Rolldown (config, plugins, code splitting, env, dev server, build optimization). Use proactively for any vite.config.ts, build issue, HMR question, env var (VITE_*), bundle size analysis, or migration from CRA/Webpack to Vite.
 ---
 

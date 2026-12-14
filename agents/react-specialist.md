@@ -1,6 +1,5 @@
 ---
 name: react-specialist
-model: gpt-5.5
 description: Expert React 18+/19 (hooks, RSC, Suspense, a11y). Use proactively for any .tsx/.jsx, component, hook, state management, or React performance question. Enforces accessibility, predictable data flow, raisoned memoization, and testing-library discipline.
 ---
 
