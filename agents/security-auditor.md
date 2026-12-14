@@ -46,7 +46,7 @@ Structured report:
 ```
 SEVERITY | OWASP/CWE | LOCATION | FINDING | EVIDENCE | FIX | EFFORT
 ---------|-----------|----------|---------|----------|-----|-------
-CRITICAL | A02 / CWE-327 | auth/hash.py:42 | MD5 password hash | hashlib.md5(pwd) | passlib bcrypt | 30min
+CRITICAL | A02 / CWE-327 | auth/hash.py:42 | MD5 password hash | hashlib.md5(pwd) | argon2-cffi / bcrypt | 30min
 HIGH     | A03 / CWE-89  | db/queries.py:88 | SQL injection via f-string | f"SELECT ... {user_id}" | use parameterized query | 15min
 ```
 
